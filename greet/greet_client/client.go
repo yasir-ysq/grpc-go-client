@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"fmt"
 	"log"
 
@@ -17,5 +18,22 @@ func main() {
 	}
 
 	c := greetpb.NewGreetServiceClient(conn)
-	fmt.Printf("Created client: %f", c)
+	doUnary(c)
+}
+
+func doUnary(c greetpb.GreetServiceClient) {
+	log.Printf("Starting to do Unary RPC...")
+	req := &greetpb.GreetRequest{
+		Greeting: &greetpb.Greeting{
+			FirstName: "Yasir",
+			LastName:  "Qureshi",
+		},
+	}
+
+	// fmt.Printf("Created client: %f", c)
+	res, err := c.Greet(context.Background(), req)
+	if err != nil {
+		log.Fatalf("error while alling Greet RPC: %v", err)
+	}
+	log.Printf("Response from GreetServer: %v", res.Result)
 }
